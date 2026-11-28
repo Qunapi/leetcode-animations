@@ -20,3 +20,5 @@ th { color: var(--muted); font-weight: normal; }
 #distances strong { font-size: 20px; }
 #distances .inspected { border-color: #ffbe48; }
 #distances .selected { border-color: #39dcff; }
+
+#total { color: #50ef86; font: 700 22px monospace; white-space: nowrap; }

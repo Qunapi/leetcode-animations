@@ -36,6 +36,16 @@ function drawNetwork() {
     ctx.beginPath(); ctx.moveTo(...positions[a]);
     if (elbow) ctx.lineTo(positions[b][0], positions[a][1]);
     ctx.lineTo(...positions[b]); ctx.stroke(); ctx.setLineDash([]);
+    const cost = Math.abs(points[a][0] - points[b][0]) + Math.abs(points[a][1] - points[b][1]);
+    const x = (positions[a][0] + positions[b][0]) / 2;
+    const y = elbow ? positions[a][1] : (positions[a][1] + positions[b][1]) / 2;
+    ctx.font = 'bold 13px monospace';
+    ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    const labelWidth = ctx.measureText(String(cost)).width + 12;
+    ctx.fillStyle = '#14232c';
+    ctx.fillRect(x - labelWidth / 2, y - 10, labelWidth, 20);
+    ctx.fillStyle = color;
+    ctx.fillText(cost, x, y);
   }
   state.parents.forEach((parent, j) => {
     if (parent >= 0 && !state.visited[j]) edge(parent, j, '#9270bd', true);
@@ -58,7 +68,7 @@ function drawNetwork() {
 const playback = createPlayback(() => primSteps(points), next => {
   state = next;
   $('status').textContent = state.message;
-  $('total').textContent = `Total ${state.res}`;
+  $('total').textContent = `Total cost: ${state.res}`;
   $('vars').textContent = `i = ${state.i} · u = ${state.u} · j = ${state.j}`;
   $('distances').replaceChildren(...state.distances.map((distance, index) => {
     const entry = document.createElement('li');
