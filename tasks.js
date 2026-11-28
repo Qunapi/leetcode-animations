@@ -48,4 +48,10 @@ export const tasks = [
     features:['Frequency buckets','MRU to LRU order','Live key dictionary'],
     files:['index.html','main.js','solver.js','code.js','style.css'],
   },
+  {
+    number:1584,slug:'leetcode-1584-min-cost-to-connect-all-points',title:'Min Cost to Connect All Points',difficulty:'Medium',category:"Prim's algorithm",language:'JavaScript',symbol:'⋈',
+    description:'Grow a minimum spanning tree with Manhattan distances. Follow each minimum scan and neighbor update.',
+    features:['Point network','Distance relaxation','Minimum spanning tree'],
+    files:['index.html','main.js','solver.js','code.js','style.css'],
+  },
 ];

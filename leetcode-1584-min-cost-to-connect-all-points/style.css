@@ -1,0 +1,14 @@
+#network { width: 100%; height: 350px; background: #14232c; }
+#points { display: block; width: 100%; margin: 10px 0; font: 13px/1.6 monospace; }
+#error { color: #ff9eae; }
+.comparison { background: #ffbe48; }
+.tentative { background: #9270bd; }
+.legend .goal { background: #50ef86; }
+.table-wrap { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; margin-top: 14px; font: 12px/1.6 monospace; }
+th, td { text-align: left; padding: 8px; border-bottom: 1px solid var(--border); white-space: nowrap; }
+th { color: var(--muted); font-weight: normal; }
+.connected { color: #50ef86; }
+.selected { color: #39dcff; background: #143441; }
+.inspected { color: #ffbe48; background: #3a301c; }
+#vars { font-size: 11px; }
