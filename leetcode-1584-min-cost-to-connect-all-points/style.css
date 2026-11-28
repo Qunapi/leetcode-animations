@@ -12,3 +12,11 @@ th { color: var(--muted); font-weight: normal; }
 .selected { color: #39dcff; background: #143441; }
 .inspected { color: #ffbe48; background: #3a301c; }
 #vars { font-size: 11px; }
+
+.distance-panel { padding: 16px 22px; border-top: 1px solid var(--border); }
+#distances { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; padding: 0; margin: 12px 0 0; }
+#distances li { min-width: 54px; padding: 8px; text-align: center; border: 1px solid var(--border); border-radius: 6px; font-family: monospace; }
+#distances small { display: block; margin-bottom: 5px; font-size: 11px; }
+#distances strong { font-size: 20px; }
+#distances .inspected { border-color: #ffbe48; }
+#distances .selected { border-color: #39dcff; }

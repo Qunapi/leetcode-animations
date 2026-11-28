@@ -60,6 +60,17 @@ const playback = createPlayback(() => primSteps(points), next => {
   $('status').textContent = state.message;
   $('total').textContent = `Total ${state.res}`;
   $('vars').textContent = `i = ${state.i} · u = ${state.u} · j = ${state.j}`;
+  $('distances').replaceChildren(...state.distances.map((distance, index) => {
+    const entry = document.createElement('li');
+    const label = document.createElement('small');
+    label.textContent = `[${index}]`;
+    const value = document.createElement('strong');
+    value.textContent = distance === Infinity ? '∞' : distance;
+    entry.className = index === state.j ? 'inspected' : index === state.u ? 'selected' : state.visited[index] ? 'connected' : '';
+    entry.setAttribute('aria-label', `Point ${index}: ${value.textContent}${state.visited[index] ? ', visited' : ''}`);
+    entry.append(label, value);
+    return entry;
+  }));
   $('state').replaceChildren(...points.map((point,index) => {
     const row = document.createElement('tr');
     row.className = index === state.j ? 'inspected' : index === state.u ? 'selected' : state.visited[index] ? 'connected' : '';
