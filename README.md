@@ -35,6 +35,8 @@ Additional pages:
 - [295 · Find Median from Data Stream](http://127.0.0.1:5173/leetcode-295-find-median-from-data-stream/) — two heaps, transfers, balancing, and median queries, with C# code.
 - [642 · Design Search Autocomplete System](http://127.0.0.1:5173/leetcode-642-design-search-autocomplete-system/) — prefix trie, ranked suggestions, dead prefixes, and sentence learning, with C# code.
 
+Use the **System design** tab in the chooser for the [Distributed Rate Limiter](http://127.0.0.1:5173/system-design-distributed-rate-limiter/) explorer. Compare fixed window, sliding window log, sliding window counter, and token bucket, then step through gateway placement, atomic Redis state, sharding, availability, latency, hot keys, dynamic rules, and 429 responses.
+
 These pages load the shared `explorer-ui.js`, `explorer-scene.js`, and `explorer.css` only after navigation. The chooser remains metadata-only.
 
 ## GitHub Pages

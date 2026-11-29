@@ -54,4 +54,10 @@ export const tasks = [
     features:['Point network','Distance relaxation','Minimum spanning tree'],
     files:['index.html','main.js','solver.js','code.js','style.css'],
   },
+  {
+    number:'SD',slug:'system-design-distributed-rate-limiter',title:'Distributed Rate Limiter',difficulty:'System design',category:'System design',language:'Pseudocode',symbol:'◉',
+    description:'Compare four rate limit algorithms, then trace the gateway, atomic Redis state, sharding, and failure choices.',
+    features:['4 algorithms','Animated request path','Scaling & failure modes'],
+    files:['index.html','main.js','solver.js','code.js','style.css'],
+  },
 ];
