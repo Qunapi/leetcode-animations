@@ -1,6 +1,12 @@
 // Metadata and public file names only: never import task implementations here.
 export const tasks = [
   {
+    number:4,slug:'leetcode-4-median-of-two-sorted-arrays',title:'Median of Two Sorted Arrays',difficulty:'Hard',category:'Binary search',language:'C#',symbol:'½',
+    description:'Partition two sorted arrays and compare the four boundaries to find their median.',
+    features:['Binary partitions','Boundary comparisons','Search range'],
+    files:['index.html','main.js','solver.js','code.js','style.css'],
+  },
+  {
     number:42,slug:'leetcode-42-trapping-rain-water',title:'Trapping Rain Water',difficulty:'Hard',category:'Two pointers',language:'JavaScript',symbol:'☂',
     description:'Rain over every column. Follow inward pointers and fill trapped water to its exact boundary level.',
     features:['3D rain & rock','Boundary level guides','Two pointers'],

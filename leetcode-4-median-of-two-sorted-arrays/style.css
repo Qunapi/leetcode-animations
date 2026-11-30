@@ -1,0 +1,16 @@
+.arrays { padding: 12px 22px 22px; }
+.arrays h3 { font: 13px monospace; color: var(--muted); }
+.array { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; min-height: 62px; }
+.cell { display: flex; flex-direction: column; text-align: center; gap: 7px; min-width: 42px; padding: 10px 7px; border: 1px solid var(--border); border-radius: 6px; background: #263244; font: 17px monospace; }
+.cell small { color: var(--muted); font-size: 10px; }
+.cell.left { background: #164359; }
+.cell.boundary { border-color: #ffbe48; }
+.divider { font: 40px monospace; color: #ffbe48; }
+#range, #boundaries { font: 12px/1.8 monospace; }
+#cuts { display: flex; gap: 6px; flex-wrap: wrap; }
+.cut { border: 1px solid var(--border); padding: 5px 10px; border-radius: 4px; }
+.cut.excluded { opacity: .35; text-decoration: line-through; }
+.cut.current { border-color: #ffbe48; color: #ffbe48; }
+#answer,.pass { color: #50ef86; }
+.fail,#error { color: #ff697f; }
+textarea { display: block; width: 100%; margin: 8px 0 14px; font: 13px monospace; }
