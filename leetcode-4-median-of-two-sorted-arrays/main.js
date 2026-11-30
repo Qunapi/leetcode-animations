@@ -1,10 +1,10 @@
 import { createPlayback, mountCode } from '/explorer-ui.js';
-import { validateArrays, medianPartitionSteps } from './solver.js';
+import { validateArrays, medianPartitionSteps, combinedPartition } from './solver.js';
 import { source } from './code.js';
 
 const $ = id => document.getElementById(id);
 const examples = {
-  odd: [[1,4,7],[2,3,6,8]], even: [[1,4,7,10],[2,3,6,8]], left: [[8,9],[1,2,3,4]],
+  odd: [[1,2,3,4,5],[6,7,8,9,10,11]], even: [[7,8,9,10,11,12],[1,2,3,4,5,6]], left: [[8,9],[1,2,3,4]],
   swap: [[1,2,3,4],[5,6]], empty: [[],[1]], duplicates: [[-2,0,0],[0,0,4]],
 };
 let inputs = examples.odd;
@@ -30,7 +30,7 @@ const playback = createPlayback(() => medianPartitionSteps(...inputs), state => 
       }
       if (i === values.length) continue;
       const cell = document.createElement('span');
-      cell.className = `cell ${cut !== null && i < cut ? 'left' : ''} ${i === cut - 1 || i === cut ? 'boundary' : ''}`;
+      cell.className = `cell source-${name} ${cut !== null && i < cut ? 'left' : ''} ${i === cut - 1 || i === cut ? 'boundary' : ''}`;
       const index = document.createElement('small');
       index.textContent = `[${i}]`;
       cell.append(index,String(values[i]));
@@ -57,6 +57,47 @@ const playback = createPlayback(() => medianPartitionSteps(...inputs), state => 
       $('boundaries').append(row);
     }
   } else $('boundaries').textContent = 'Choose a partition to inspect its boundaries.';
+  $('combined').replaceChildren();
+  {
+    const previewA = state.a.length <= state.b.length ? state.a : state.b;
+    const previewB = state.a.length <= state.b.length ? state.b : state.a;
+    const partA = state.partA ?? Math.floor(previewA.length / 2);
+    const partB = state.partB ?? Math.floor((previewA.length + previewB.length + 1) / 2) - partA;
+    const halves = combinedPartition(
+      state.partA === null ? previewA : state.a,
+      state.partA === null ? previewB : state.b,
+      partA, partB, true,
+    );
+    for (const side of ['left', 'right']) {
+      if (side === 'right') {
+        const divider = document.createElement('span');
+        divider.className = 'divider';
+        divider.textContent = '|';
+        $('combined').append(divider);
+      }
+      const half = document.createElement('div');
+      half.className = 'combined-half';
+      const groups = side === 'left' ? ['rest', 'boundary'] : ['boundary', 'rest'];
+      for (const group of groups) {
+        for (const [index, entry] of halves[side][group].entries()) {
+          const cell = document.createElement('span');
+          const isMedian = state.type === 'done' && group === 'boundary' && (side === 'left'
+            ? index === halves.left.boundary.length - 1
+            : (state.a.length + state.b.length) % 2 === 0 && index === 0);
+          cell.className = `cell source-${entry.source} ${side === 'left' ? 'left' : ''} ${group === 'boundary' ? 'boundary' : ''} ${isMedian ? 'median-value' : ''}`;
+          const label = document.createElement('small');
+          label.textContent = group === 'rest' ? '' : side === 'left'
+            ? index === halves.left.boundary.length - 1 ? 'highest on left' : '2nd highest on left'
+            : index === 0 ? 'lowest on right' : '2nd lowest on right';
+          if (group === 'boundary') cell.append(label);
+          cell.append(String(entry.value));
+          cell.setAttribute('aria-label', `${entry.source.toUpperCase()}: ${entry.value}`);
+          half.append(cell);
+        }
+      }
+      $('combined').append(half);
+    }
+  }
   highlight(state.line);
 });
 $('config').onsubmit = event => {

@@ -14,3 +14,21 @@
 #answer,.pass { color: #50ef86; }
 .fail,#error { color: #ff697f; }
 textarea { display: block; width: 100%; margin: 8px 0 14px; font: 13px monospace; }
+
+#combined-panel { padding: 16px 22px; border-top: 1px solid var(--border); }
+#combined { min-height: 105px; box-sizing: border-box; display: flex; align-items: center; gap: 14px; overflow-x: auto; padding: 18px 0; }
+.combined-half { display: flex; gap: 6px; }
+#combined { gap: 8px; }
+.combined-half { gap: 4px; flex: 1; min-width: 0; }
+#combined .cell { min-width: 0; flex: 1; padding: 8px 3px; font-size: 15px; justify-content: center; }
+#combined .cell small { font-size: 9px; line-height: 1.2; overflow-wrap: normal; }
+#combined .divider { flex: none; }
+.cell.median-value { border-color: #50ef86; color: #50ef86; background: #174331; }
+
+.cell.source-a { background: #07536a; color: #b9f5ff; border-color: #22cfea; }
+.cell.source-b { background: #6a205c; color: #ffe0f7; border-color: #f16bd2; }
+.cell.source-a small, .cell.source-b small { color: inherit; }
+#a-title { color: #22cfea; }
+#b-title { color: #f16bd2; }
+.cell.boundary { border-color: #ffc53b; box-shadow: inset 0 0 0 1px #ffc53b; }
+.cell.median-value { border-color: #50ef86; box-shadow: inset 0 0 0 2px #50ef86; }

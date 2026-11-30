@@ -58,3 +58,23 @@ export function* medianPartitionSteps(nums1, nums2) {
     }
   }
 }
+
+export function combinedPartition(a, b, partA, partB, withSources = false) {
+  const valueOf = entry => withSources ? entry.value : entry;
+  if (withSources) {
+    a = a.map(value => ({ value, source: 'a' }));
+    b = b.map(value => ({ value, source: 'b' }));
+  }
+  function arrange(values, largest) {
+    const ranked = values.map((value, index) => ({ value, index }))
+      .sort((x, y) => largest ? valueOf(y.value) - valueOf(x.value) : valueOf(x.value) - valueOf(y.value));
+    const selected = new Set(ranked.slice(0, 2).map(entry => entry.index));
+    const rest = values.filter((_, index) => !selected.has(index));
+    const boundary = ranked.slice(0, 2).map(entry => entry.value).sort((x, y) => valueOf(x) - valueOf(y));
+    return { rest, boundary };
+  }
+  return {
+    left: arrange([...a.slice(0, partA), ...b.slice(0, partB)], true),
+    right: arrange([...a.slice(partA), ...b.slice(partB)], false),
+  };
+}
