@@ -4,7 +4,7 @@ import { source } from './code.js';
 
 const $ = id => document.getElementById(id);
 const examples = {
-  odd: [[1,3],[2]], even: [[1,2],[3,4]], left: [[8,9],[1,2,3,4]],
+  odd: [[1,4,7],[2,3,6,8]], even: [[1,4,7,10],[2,3,6,8]], left: [[8,9],[1,2,3,4]],
   swap: [[1,2,3,4],[5,6]], empty: [[],[1]], duplicates: [[-2,0,0],[0,0,4]],
 };
 let inputs = examples.odd;
